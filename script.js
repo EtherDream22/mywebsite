@@ -259,7 +259,10 @@
         window.removeEventListener("keydown", unlockMusic);
     };
 
-    startMusic();
+    const tryAutoplay = () => startMusic();
+    tryAutoplay();
+    window.addEventListener("load", tryAutoplay);
+    siteAudio?.addEventListener("canplay", tryAutoplay);
     window.addEventListener("pointerdown", unlockMusic);
     window.addEventListener("keydown", unlockMusic);
     applyLanguage(localStorage.getItem("steve-lang") || "es");
