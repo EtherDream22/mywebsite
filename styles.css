@@ -263,7 +263,8 @@ h1 {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 1.8rem;
-    margin: 0 1.1rem 1.4rem;
+    width: min(1120px, calc(100% - 2.2rem));
+    margin: 0 auto 1.4rem;
     border-top: 8px solid var(--nopal);
 }
 
@@ -492,8 +493,7 @@ footer {
 @media (max-width: 600px) {
     .section {
         padding: 1.3rem;
-        margin-left: 0.75rem;
-        margin-right: 0.75rem;
+        width: calc(100% - 1.5rem);
     }
 
     .hero {
