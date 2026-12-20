@@ -83,7 +83,10 @@
 
     const musicToggle = document.querySelector("#music-toggle");
     const siteAudio = document.querySelector("#site-audio");
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     let currentLang = "es";
+    let currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
     const translations = {
         en: {
@@ -96,6 +99,8 @@
             navFacts: "Fun Facts",
             navGallery: "Gallery",
             langLabel: "Language",
+            darkMode: "Switch to dark mode",
+            lightMode: "Switch to light mode",
             play: "Play trumpets",
             pause: "Pause trumpets",
             playShort: "Play",
@@ -147,6 +152,8 @@
             navFacts: "Datos curiosos",
             navGallery: "Galería",
             langLabel: "Idioma",
+            darkMode: "Activar modo oscuro",
+            lightMode: "Activar modo claro",
             play: "Tocar trompetas",
             pause: "Pausar trompetas",
             playShort: "Tocar",
@@ -192,6 +199,20 @@
 
     const t = (key) => translations[currentLang][key];
 
+    const setThemeUi = () => {
+        const dark = currentTheme === "dark";
+        document.documentElement.dataset.theme = currentTheme;
+        themeToggle?.setAttribute("aria-pressed", String(dark));
+        themeToggle?.setAttribute("aria-label", dark ? t("lightMode") : t("darkMode"));
+        if (themeColor) themeColor.setAttribute("content", dark ? "#16100d" : "#0f7a4a");
+    };
+
+    const setTheme = (theme, persist) => {
+        currentTheme = theme === "dark" ? "dark" : "light";
+        if (persist) localStorage.setItem("steve-theme", currentTheme);
+        setThemeUi();
+    };
+
     const setMusicUi = (playing) => {
         musicToggle?.setAttribute("aria-pressed", String(playing));
         musicToggle?.setAttribute("aria-label", playing ? t("pause") : t("play"));
@@ -223,6 +244,7 @@
             button.setAttribute("aria-pressed", String(button.dataset.lang === currentLang));
         });
         setMusicUi(Boolean(siteAudio && !siteAudio.paused));
+        setThemeUi();
         if (!lightbox.hidden) showPhoto(currentIndex);
         localStorage.setItem("steve-lang", currentLang);
     };
@@ -252,8 +274,17 @@
         else startMusic();
     });
 
+    themeToggle?.addEventListener("click", () => {
+        setTheme(currentTheme === "dark" ? "light" : "dark", true);
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (localStorage.getItem("steve-theme")) return;
+        setTheme(event.matches ? "dark" : "light", false);
+    });
+
     const unlockMusic = (event) => {
-        if (event.target?.closest?.("#music-toggle")) return;
+        if (event.target?.closest?.("#music-toggle, #theme-toggle")) return;
         if (siteAudio?.paused) startMusic();
         window.removeEventListener("pointerdown", unlockMusic);
         window.removeEventListener("keydown", unlockMusic);
@@ -265,6 +296,7 @@
     siteAudio?.addEventListener("canplay", tryAutoplay);
     window.addEventListener("pointerdown", unlockMusic);
     window.addEventListener("keydown", unlockMusic);
+    setThemeUi();
     applyLanguage(localStorage.getItem("steve-lang") || "es");
 
     const revealItems = document.querySelectorAll(".section, .hero, .fact, .gallery figure");
