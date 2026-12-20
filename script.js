@@ -83,7 +83,7 @@
 
     const musicToggle = document.querySelector("#music-toggle");
     const siteAudio = document.querySelector("#site-audio");
-    let currentLang = "en";
+    let currentLang = "es";
 
     const translations = {
         en: {
@@ -252,7 +252,8 @@
         else startMusic();
     });
 
-    const unlockMusic = () => {
+    const unlockMusic = (event) => {
+        if (event.target?.closest?.("#music-toggle")) return;
         if (siteAudio?.paused) startMusic();
         window.removeEventListener("pointerdown", unlockMusic);
         window.removeEventListener("keydown", unlockMusic);
@@ -261,7 +262,7 @@
     startMusic();
     window.addEventListener("pointerdown", unlockMusic);
     window.addEventListener("keydown", unlockMusic);
-    applyLanguage(localStorage.getItem("steve-lang") || "en");
+    applyLanguage(localStorage.getItem("steve-lang") || "es");
 
     const revealItems = document.querySelectorAll(".section, .hero, .fact, .gallery figure");
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
