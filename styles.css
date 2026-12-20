@@ -454,6 +454,46 @@ h1 {
     color: var(--muted);
 }
 
+.shop-product {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: center;
+}
+
+.shop-product img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 360px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+}
+
+.shop-copy h3 {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    color: var(--nopal-deep);
+}
+
+.shop-price {
+    margin: 0.45rem 0 0.6rem;
+    font-weight: 800;
+    color: var(--chili);
+}
+
+.shop-copy p {
+    margin: 0 0 1rem;
+}
+
+.shop-copy .btn {
+    width: fit-content;
+}
+
+html[data-theme="dark"] .shop-copy h3 {
+    color: #f7f4ee;
+}
+
 footer {
     padding: 0 0 1.6rem;
     text-align: center;
@@ -554,8 +594,13 @@ footer {
 @media (max-width: 900px) {
     .hero,
     .facts,
-    .gallery {
+    .gallery,
+    .shop-product {
         grid-template-columns: 1fr;
+    }
+
+    .shop-product img {
+        max-height: 320px;
     }
 
     .hero-photo {
