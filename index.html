@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <div class="papel" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -33,17 +33,21 @@
     </div>
 
     <header class="site-header">
-        <nav class="nav" aria-label="Primary">
-            <a class="brand" href="#top">Steve is a Mexican</a>
+        <nav class="nav" aria-label="Primary" data-i18n-aria="navLabel">
+            <a class="brand" href="#top" data-i18n="brand">Steve is a Mexican</a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-                <span class="sr-only">Menu</span>
+                <span class="sr-only" data-i18n="menu">Menu</span>
                 <span></span><span></span><span></span>
             </button>
             <ul id="nav-menu" class="nav-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#facts">Fun Facts</a></li>
-                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about" data-i18n="navAbout">About</a></li>
+                <li><a href="#facts" data-i18n="navFacts">Fun Facts</a></li>
+                <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
             </ul>
+            <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+                <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang="es" aria-pressed="false">ES</button>
+            </div>
             <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play trumpets">
                 <span class="music-label-full">Play trumpets</span>
                 <span class="music-label-short">Play</span>
@@ -54,90 +58,90 @@
     <main id="main">
         <section class="hero" id="top">
             <div class="hero-copy">
-                <p class="eyebrow">Taco Man presents</p>
-                <h1>Steve is a Mexican</h1>
-                <p class="tagline">Celebrating Mexican culture, food, and stories with warmth, history, and a modern perspective.</p>
+                <p class="eyebrow" data-i18n="heroEyebrow">Taco Man presents</p>
+                <h1 data-i18n="heroTitle">Steve is a Mexican</h1>
+                <p class="tagline" data-i18n="tagline">Celebrating Mexican culture, food, and stories with warmth, history, and a modern perspective.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="#gallery">See the gallery</a>
-                    <a class="btn btn-ghost" href="#facts">Taco trivia</a>
+                    <a class="btn btn-primary" href="#gallery" data-i18n="seeGallery">See the gallery</a>
+                    <a class="btn btn-ghost" href="#facts" data-i18n="tacoTrivia">Taco trivia</a>
                 </div>
             </div>
             <figure class="hero-photo">
-                <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" width="1086" height="1448">
-                <figcaption>The official portrait of a Tuesday night border run.</figcaption>
+                <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" data-i18n-alt="altTacoMan" width="1086" height="1448">
+                <figcaption data-i18n="heroCaption">The official portrait of a Tuesday night border run.</figcaption>
             </figure>
         </section>
 
         <section class="section about" id="about">
             <div class="section-head">
-                <p class="eyebrow">The man, the myth, the masa</p>
-                <h2>About Steve</h2>
+                <p class="eyebrow" data-i18n="aboutEyebrow">The man, the myth, the masa</p>
+                <h2 data-i18n="aboutTitle">About Steve</h2>
             </div>
-            <p>Steve is exploring what Mexican heritage means today — from family traditions and food to local festivals and everyday life. This page shares a few fun facts and snapshots that highlight the pride and flavor of Mexican culture.</p>
+            <p data-i18n="aboutBody">Steve is exploring what Mexican heritage means today — from family traditions and food to local festivals and everyday life. This page shares a few fun facts and snapshots that highlight the pride and flavor of Mexican culture.</p>
         </section>
 
         <section class="section" id="facts">
             <div class="section-head">
-                <p class="eyebrow">Hold the salsa, pass the trivia</p>
-                <h2>Fun Facts</h2>
+                <p class="eyebrow" data-i18n="factsEyebrow">Hold the salsa, pass the trivia</p>
+                <h2 data-i18n="factsTitle">Fun Facts</h2>
             </div>
             <div class="facts">
                 <article class="fact fact-green">
                     <p class="fact-kicker">01</p>
-                    <h3>Burrito meaning</h3>
-                    <p>The word "burrito" translates to "little donkey" in Spanish, reflecting the bundle-like shape of the dish.</p>
+                    <h3 data-i18n="fact1Title">Burrito meaning</h3>
+                    <p data-i18n="fact1Body">The word "burrito" translates to "little donkey" in Spanish, reflecting the bundle-like shape of the dish.</p>
                 </article>
                 <article class="fact fact-red">
                     <p class="fact-kicker">02</p>
-                    <h3>World record taco</h3>
-                    <p>The longest taco ever made measured 2,466 feet and was created in Mexico.</p>
+                    <h3 data-i18n="fact2Title">World record taco</h3>
+                    <p data-i18n="fact2Body">The longest taco ever made measured 2,466 feet and was created in Mexico.</p>
                 </article>
                 <article class="fact fact-gold">
                     <p class="fact-kicker">03</p>
-                    <h3>Cultural pride</h3>
-                    <p>Mexico is known for vibrant music, colorful festivals, and a rich culinary tradition that inspires people around the world.</p>
+                    <h3 data-i18n="fact3Title">Cultural pride</h3>
+                    <p data-i18n="fact3Body">Mexico is known for vibrant music, colorful festivals, and a rich culinary tradition that inspires people around the world.</p>
                 </article>
                 <article class="fact fact-pink">
                     <p class="fact-kicker">04</p>
-                    <h3>Chocolate roots</h3>
-                    <p>Cacao was treasured in Mesoamerica long before chocolate bars existed. The word "chocolate" comes from Nahuatl.</p>
+                    <h3 data-i18n="fact4Title">Chocolate roots</h3>
+                    <p data-i18n="fact4Body">Cacao was treasured in Mesoamerica long before chocolate bars existed. The word "chocolate" comes from Nahuatl.</p>
                 </article>
                 <article class="fact fact-orange">
                     <p class="fact-kicker">05</p>
-                    <h3>Día de Muertos</h3>
-                    <p>Día de Muertos, the Day of the Dead, is recognized by UNESCO as Intangible Cultural Heritage of Humanity.</p>
+                    <h3 data-i18n="fact5Title">Día de Muertos</h3>
+                    <p data-i18n="fact5Body">Día de Muertos, the Day of the Dead, is recognized by UNESCO as Intangible Cultural Heritage of Humanity.</p>
                 </article>
                 <article class="fact fact-teal">
                     <p class="fact-kicker">06</p>
-                    <h3>Kitchen vocabulary</h3>
-                    <p>Everyday words like tomato, chile, avocado, and chocolate traveled into English from Nahuatl, the language of the Aztecs.</p>
+                    <h3 data-i18n="fact6Title">Kitchen vocabulary</h3>
+                    <p data-i18n="fact6Body">Everyday words like tomato, chile, avocado, and chocolate traveled into English from Nahuatl, the language of the Aztecs.</p>
                 </article>
             </div>
         </section>
 
         <section class="section" id="gallery">
             <div class="section-head">
-                <p class="eyebrow">Click a photo for the full taco experience</p>
-                <h2>Gallery</h2>
+                <p class="eyebrow" data-i18n="galleryEyebrow">Click a photo for the full taco experience</p>
+                <h2 data-i18n="galleryTitle">Gallery</h2>
             </div>
             <div class="gallery">
                 <figure>
-                    <button class="gallery-open" type="button" data-full="Taco man.jpg" data-alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" data-caption="Delicious tacos are enjoyed during a quick Tuesday night border run.">
-                        <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" width="1086" height="1448">
+                    <button class="gallery-open" type="button" data-full="Taco man.jpg" data-alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" data-caption="Delicious tacos are enjoyed during a quick Tuesday night border run." data-i18n-alt="altTacoMan" data-i18n-caption="captionBorder">
+                        <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" data-i18n-alt="altTacoMan" width="1086" height="1448">
                     </button>
-                    <figcaption>Delicious tacos are enjoyed during a quick Tuesday night border run.</figcaption>
+                    <figcaption data-i18n="captionBorder">Delicious tacos are enjoyed during a quick Tuesday night border run.</figcaption>
                 </figure>
                 <figure>
-                    <button class="gallery-open" type="button" data-full="Taco to the Face.PNG" data-alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" data-caption="Tacos can strike when you are least expecting it.">
-                        <img src="Taco to the Face.PNG" alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" width="1086" height="1448">
+                    <button class="gallery-open" type="button" data-full="Taco to the Face.PNG" data-alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" data-caption="Tacos can strike when you are least expecting it." data-i18n-alt="altTacoFace" data-i18n-caption="captionTacoFace">
+                        <img src="Taco to the Face.PNG" alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" data-i18n-alt="altTacoFace" width="1086" height="1448">
                     </button>
-                    <figcaption>Tacos can strike when you are least expecting it.</figcaption>
+                    <figcaption data-i18n="captionTacoFace">Tacos can strike when you are least expecting it.</figcaption>
                 </figure>
                 <figure>
-                    <button class="gallery-open" type="button" data-full="ocean-swim.jpg" data-alt="A blindfolded man smoking a cigarette in a purple life vest, waist-deep in the ocean, with wrapped white bricks on his shoulders, surrounded by masked armed men with Mexican flag patches." data-caption="Steve packed a life vest, a blindfold, and absolutely no swimming lessons.">
-                        <img class="gallery-ocean" src="ocean-swim.jpg" alt="A blindfolded man smoking a cigarette in a purple life vest, waist-deep in the ocean, with wrapped white bricks on his shoulders, surrounded by masked armed men with Mexican flag patches." width="726" height="1600">
+                    <button class="gallery-open" type="button" data-full="ocean-swim.jpg" data-alt="A blindfolded man smoking a cigarette in a purple life vest, waist-deep in the ocean, with wrapped white bricks on his shoulders, surrounded by masked armed men with Mexican flag patches." data-caption="Steve packed a life vest, a blindfold, and absolutely no swimming lessons." data-i18n-alt="altOcean" data-i18n-caption="captionOcean">
+                        <img class="gallery-ocean" src="ocean-swim.jpg" alt="A blindfolded man smoking a cigarette in a purple life vest, waist-deep in the ocean, with wrapped white bricks on his shoulders, surrounded by masked armed men with Mexican flag patches." data-i18n-alt="altOcean" width="726" height="1600">
                     </button>
-                    <figcaption>Steve packed a life vest, a blindfold, and absolutely no swimming lessons.</figcaption>
+                    <figcaption data-i18n="captionOcean">Steve packed a life vest, a blindfold, and absolutely no swimming lessons.</figcaption>
                 </figure>
             </div>
         </section>
@@ -148,21 +152,19 @@
             <span></span><span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <p>Built with The Mexican.</p>
-        <p class="music-credit">Soundtrack: Mariachi Fiesta by Etrusco Music, played from YouTube.</p>
+        <p data-i18n="footer">Built with The Mexican.</p>
+        <p class="music-credit" data-i18n="musicCredit">Soundtrack: original trumpet-and-guitar fiesta loop made for this page.</p>
     </footer>
 
-    <div class="music-player" id="music-player">
-        <div id="youtube-player"></div>
-    </div>
+    <audio id="site-audio" src="taco-fiesta.mp3" loop preload="auto"></audio>
 
     <div class="lightbox" id="lightbox" hidden>
         <div class="lightbox-backdrop" data-close-lightbox></div>
         <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-            <button class="lightbox-close" type="button" data-close-lightbox aria-label="Close photo">×</button>
-            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+            <button class="lightbox-close" type="button" data-close-lightbox aria-label="Close photo" data-i18n-aria="closePhoto">×</button>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo" data-i18n-aria="prevPhoto">‹</button>
             <img id="lightbox-image" alt="">
-            <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo" data-i18n-aria="nextPhoto">›</button>
             <p id="lightbox-caption"></p>
         </div>
     </div>
