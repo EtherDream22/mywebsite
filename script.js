@@ -204,7 +204,7 @@
         document.documentElement.dataset.theme = currentTheme;
         themeToggle?.setAttribute("aria-pressed", String(dark));
         themeToggle?.setAttribute("aria-label", dark ? t("lightMode") : t("darkMode"));
-        if (themeColor) themeColor.setAttribute("content", dark ? "#16100d" : "#0f7a4a");
+        if (themeColor) themeColor.setAttribute("content", dark ? "#0b0c0e" : "#0f7a4a");
     };
 
     const setTheme = (theme, persist) => {
