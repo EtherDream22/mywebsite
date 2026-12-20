@@ -27,6 +27,7 @@ html {
 
 body {
     margin: 0;
+    padding-bottom: 9.5rem;
     font-family: "Nunito", "Segoe UI", sans-serif;
     color: var(--ink);
     background:
@@ -138,6 +139,47 @@ img {
 .nav-menu a:hover,
 .nav-menu a:focus-visible {
     background: rgba(255, 246, 234, 0.14);
+}
+
+.music-toggle {
+    border: 0;
+    border-radius: 999px;
+    background: var(--marigold);
+    color: #2a140c;
+    font: inherit;
+    font-weight: 800;
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.music-label-short {
+    display: none;
+}
+
+.music-player {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 12;
+    width: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #1b100c;
+}
+
+.music-player iframe {
+    display: block;
+    width: 240px;
+    height: 135px;
+    border: 0;
+}
+
+.music-credit {
+    margin: 0.35rem 1rem 0;
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
 .nav-toggle {
@@ -477,6 +519,43 @@ footer {
 
     .nav-toggle {
         display: block;
+    }
+
+    .brand {
+        order: 1;
+        margin-right: auto;
+    }
+
+    .music-toggle {
+        order: 2;
+        padding: 0.4rem 0.7rem;
+    }
+
+    .music-label-full {
+        display: none;
+    }
+
+    .music-label-short {
+        display: inline;
+    }
+
+    .nav-toggle {
+        order: 3;
+    }
+
+    .nav-menu {
+        order: 4;
+    }
+
+    .music-player {
+        width: 180px;
+        right: 0.7rem;
+        bottom: 0.7rem;
+    }
+
+    .music-player iframe {
+        width: 180px;
+        height: 102px;
     }
 
     .nav-menu {

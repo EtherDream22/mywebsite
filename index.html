@@ -44,6 +44,10 @@
                 <li><a href="#facts">Fun Facts</a></li>
                 <li><a href="#gallery">Gallery</a></li>
             </ul>
+            <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play trumpets">
+                <span class="music-label-full">Play trumpets</span>
+                <span class="music-label-short">Play</span>
+            </button>
         </nav>
     </header>
 
@@ -145,7 +149,12 @@
             <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
         <p>Built with The Mexican.</p>
+        <p class="music-credit">Soundtrack: Mariachi Fiesta by Etrusco Music, played from YouTube.</p>
     </footer>
+
+    <div class="music-player" id="music-player">
+        <div id="youtube-player"></div>
+    </div>
 
     <div class="lightbox" id="lightbox" hidden>
         <div class="lightbox-backdrop" data-close-lightbox></div>

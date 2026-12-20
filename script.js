@@ -81,6 +81,75 @@
         }
     });
 
+    const musicToggle = document.querySelector("#music-toggle");
+    const musicPlayer = document.querySelector("#music-player");
+    let youtubePlayer = null;
+    let musicReady = false;
+    let wantsMusic = false;
+
+    const setMusicUi = (playing) => {
+        musicToggle?.setAttribute("aria-pressed", String(playing));
+        musicToggle?.setAttribute("aria-label", playing ? "Pause trumpets" : "Play trumpets");
+        const full = musicToggle?.querySelector(".music-label-full");
+        const short = musicToggle?.querySelector(".music-label-short");
+        if (full) full.textContent = playing ? "Pause trumpets" : "Play trumpets";
+        if (short) short.textContent = playing ? "Pause" : "Play";
+        musicPlayer?.classList.toggle("is-playing", playing);
+    };
+
+    const startMusic = () => {
+        wantsMusic = true;
+        if (!musicReady || !youtubePlayer) return;
+        youtubePlayer.unMute();
+        youtubePlayer.setVolume(80);
+        youtubePlayer.playVideo();
+    };
+
+    const stopMusic = () => {
+        wantsMusic = false;
+        youtubePlayer?.pauseVideo();
+        setMusicUi(false);
+    };
+
+    musicToggle?.addEventListener("click", () => {
+        if (musicToggle.getAttribute("aria-pressed") === "true") stopMusic();
+        else startMusic();
+    });
+
+    window.onYouTubeIframeAPIReady = () => {
+        youtubePlayer = new YT.Player("youtube-player", {
+            videoId: "Hl1pGW0c3Fc",
+            width: 240,
+            height: 135,
+            playerVars: {
+                autoplay: 0,
+                controls: 1,
+                loop: 1,
+                playlist: "Hl1pGW0c3Fc",
+                modestbranding: 1,
+                rel: 0,
+                playsinline: 1
+            },
+            events: {
+                onReady: () => {
+                    musicReady = true;
+                    if (wantsMusic) startMusic();
+                },
+                onStateChange: (event) => {
+                    if (event.data === YT.PlayerState.PLAYING) setMusicUi(true);
+                    if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                        if (event.data === YT.PlayerState.ENDED) youtubePlayer.playVideo();
+                        else setMusicUi(false);
+                    }
+                }
+            }
+        });
+    };
+
+    const youtubeApi = document.createElement("script");
+    youtubeApi.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeApi);
+
     const revealItems = document.querySelectorAll(".section, .hero, .fact, .gallery figure");
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const observer = new IntersectionObserver((entries) => {
