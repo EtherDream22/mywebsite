@@ -51,6 +51,7 @@
                 <li><a href="#facts" data-i18n="navFacts">Datos curiosos</a></li>
                 <li><a href="#gallery" data-i18n="navGallery">Galería</a></li>
                 <li><a href="#shop" data-i18n="navShop">Tienda</a></li>
+                <li><a href="#game" data-i18n="navGame">Juego</a></li>
             </ul>
             <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="langLabel">
                 <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -201,6 +202,30 @@
                 </article>
             </div>
         </section>
+
+        <section class="section" id="game">
+            <div class="section-head">
+                <p class="eyebrow" data-i18n="gameEyebrow">Un taco con prisa</p>
+                <h2 data-i18n="gameTitle">Flappy Taco</h2>
+            </div>
+            <p class="game-hint" data-i18n="gameHint">Toca, haz clic o pulsa Espacio para que el taco vuele entre los postes.</p>
+            <div class="taco-game" id="taco-game">
+                <canvas id="taco-canvas" tabindex="0" role="img" aria-label="Juego Flappy Taco" data-i18n-aria="gameCanvas"></canvas>
+                <div class="taco-hud" aria-live="polite">
+                    <span><span data-i18n="gameScore">Puntos</span> <strong id="taco-score">0</strong></span>
+                    <span><span data-i18n="gameBest">Mejor</span> <strong id="taco-best">0</strong></span>
+                </div>
+                <div class="taco-overlay" id="taco-start">
+                    <button class="btn btn-primary" id="taco-play" type="button" data-i18n="gamePlay">Jugar</button>
+                </div>
+                <div class="taco-overlay" id="taco-over" hidden>
+                    <p class="taco-over-title" data-i18n="gameOver">Se acabó</p>
+                    <p><span data-i18n="gameScore">Puntos</span> <strong id="taco-final">0</strong></p>
+                    <p><span data-i18n="gameBest">Mejor</span> <strong id="taco-best-final">0</strong></p>
+                    <button class="btn btn-primary" id="taco-again" type="button" data-i18n="gameAgain">Jugar otra vez</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -226,5 +251,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>

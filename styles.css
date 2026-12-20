@@ -539,6 +539,65 @@ html[data-theme="dark"] .shop-card {
     background: rgba(255, 255, 255, 0.04);
 }
 
+.game-hint {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.taco-game {
+    position: relative;
+    width: min(420px, 100%);
+    margin: 0 auto;
+}
+
+#taco-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    background: #f6c56b;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.taco-hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem;
+    font-weight: 800;
+}
+
+.taco-overlay {
+    position: absolute;
+    inset: 0 0 2.4rem;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.45rem;
+    padding: 1rem;
+    border-radius: 18px;
+    background: rgba(42, 20, 12, 0.28);
+    text-align: center;
+    color: #fff6ea;
+    font-weight: 800;
+}
+
+.taco-overlay[hidden] {
+    display: none;
+}
+
+.taco-over-title {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 2rem;
+}
+
+.taco-overlay p {
+    margin: 0;
+}
+
 footer {
     padding: 0 0 1.6rem;
     text-align: center;
