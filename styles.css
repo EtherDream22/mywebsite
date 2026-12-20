@@ -142,6 +142,7 @@ img {
 
 .lang-switch {
     display: inline-flex;
+    flex-shrink: 0;
     border: 1px solid rgba(255, 246, 234, 0.35);
     border-radius: 999px;
     overflow: hidden;
@@ -153,7 +154,8 @@ img {
     color: #fff6ea;
     font: inherit;
     font-weight: 800;
-    padding: 0.35rem 0.6rem;
+    min-width: 2.5rem;
+    padding: 0.35rem 0.65rem;
     cursor: pointer;
 }
 
@@ -529,15 +531,19 @@ footer {
 
     .brand {
         order: 1;
+        flex: 1 1 auto;
+        min-width: 0;
         margin-right: auto;
     }
 
     .lang-switch {
         order: 2;
+        flex-shrink: 0;
     }
 
     .music-toggle {
         order: 3;
+        flex-shrink: 0;
         padding: 0.4rem 0.7rem;
     }
 
@@ -551,6 +557,7 @@ footer {
 
     .nav-toggle {
         order: 4;
+        flex-shrink: 0;
     }
 
     .nav-menu {
