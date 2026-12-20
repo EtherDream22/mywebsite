@@ -490,8 +490,53 @@ h1 {
     width: fit-content;
 }
 
-html[data-theme="dark"] .shop-copy h3 {
+html[data-theme="dark"] .shop-copy h3,
+html[data-theme="dark"] .shop-card h3 {
     color: #f7f4ee;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.8rem;
+    border-radius: 18px;
+    background: rgba(15, 122, 74, 0.06);
+}
+
+.shop-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.shop-card h3 {
+    margin: 0.35rem 0 0;
+    font-size: 1.15rem;
+    color: var(--nopal-deep);
+}
+
+.shop-card p {
+    margin: 0;
+}
+
+.shop-card .btn {
+    width: fit-content;
+    margin-top: auto;
+}
+
+html[data-theme="dark"] .shop-card {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 footer {
@@ -595,7 +640,8 @@ footer {
     .hero,
     .facts,
     .gallery,
-    .shop-product {
+    .shop-product,
+    .shop-grid {
         grid-template-columns: 1fr;
     }
 
