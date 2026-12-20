@@ -3,57 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taco Man</title>
+    <title>Steve is a Mexican · Taco Man</title>
+    <meta name="description" content="Steve is a Mexican: a playful celebration of Mexican culture, food, and stories, starring Taco Man, fun facts, and a Tuesday night border run.">
+    <meta name="theme-color" content="#0f7a4a">
+    <link rel="canonical" href="https://steveisamexican.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://steveisamexican.com/">
+    <meta property="og:title" content="Steve is a Mexican">
+    <meta property="og:description" content="Celebrating Mexican culture, food, and stories with warmth, history, and a taco or two.">
+    <meta property="og:image" content="https://steveisamexican.com/Taco%20man.jpg">
+    <meta property="og:image:alt" content="Taco Man holding tacos beside a taco cart at the U.S.–Mexico border">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steve is a Mexican">
+    <meta name="twitter:description" content="Celebrating Mexican culture, food, and stories with warmth, history, and a taco or two.">
+    <meta name="twitter:image" content="https://steveisamexican.com/Taco%20man.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🌮</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Steve is a Mexican</h1>
-        <p>Celebrating Mexican culture, food, and stories with warmth, history, and a modern perspective.</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="papel" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="#top">Steve is a Mexican</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+                <span class="sr-only">Menu</span>
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="nav-menu" class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#facts">Fun Facts</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <main>
-        <section class="section">
-            <h2>About Steve</h2>
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-copy">
+                <p class="eyebrow">Taco Man presents</p>
+                <h1>Steve is a Mexican</h1>
+                <p class="tagline">Celebrating Mexican culture, food, and stories with warmth, history, and a modern perspective.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#gallery">See the gallery</a>
+                    <a class="btn btn-ghost" href="#facts">Taco trivia</a>
+                </div>
+            </div>
+            <figure class="hero-photo">
+                <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" width="1086" height="1448">
+                <figcaption>The official portrait of a Tuesday night border run.</figcaption>
+            </figure>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="section-head">
+                <p class="eyebrow">The man, the myth, the masa</p>
+                <h2>About Steve</h2>
+            </div>
             <p>Steve is exploring what Mexican heritage means today — from family traditions and food to local festivals and everyday life. This page shares a few fun facts and snapshots that highlight the pride and flavor of Mexican culture.</p>
         </section>
 
-        <section class="section">
-            <h2>Fun Facts</h2>
+        <section class="section" id="facts">
+            <div class="section-head">
+                <p class="eyebrow">Hold the salsa, pass the trivia</p>
+                <h2>Fun Facts</h2>
+            </div>
             <div class="facts">
-                <div class="fact">
-                    <strong>Burrito meaning</strong>
+                <article class="fact fact-green">
+                    <p class="fact-kicker">01</p>
+                    <h3>Burrito meaning</h3>
                     <p>The word "burrito" translates to "little donkey" in Spanish, reflecting the bundle-like shape of the dish.</p>
-                </div>
-                <div class="fact">
-                    <strong>World record taco</strong>
+                </article>
+                <article class="fact fact-red">
+                    <p class="fact-kicker">02</p>
+                    <h3>World record taco</h3>
                     <p>The longest taco ever made measured 2,466 feet and was created in Mexico.</p>
-                </div>
-                <div class="fact">
-                    <strong>Cultural pride</strong>
+                </article>
+                <article class="fact fact-gold">
+                    <p class="fact-kicker">03</p>
+                    <h3>Cultural pride</h3>
                     <p>Mexico is known for vibrant music, colorful festivals, and a rich culinary tradition that inspires people around the world.</p>
-                </div>
+                </article>
+                <article class="fact fact-pink">
+                    <p class="fact-kicker">04</p>
+                    <h3>Chocolate roots</h3>
+                    <p>Cacao was treasured in Mesoamerica long before chocolate bars existed. The word "chocolate" comes from Nahuatl.</p>
+                </article>
+                <article class="fact fact-orange">
+                    <p class="fact-kicker">05</p>
+                    <h3>Día de Muertos</h3>
+                    <p>Día de Muertos, the Day of the Dead, is recognized by UNESCO as Intangible Cultural Heritage of Humanity.</p>
+                </article>
+                <article class="fact fact-teal">
+                    <p class="fact-kicker">06</p>
+                    <h3>Kitchen vocabulary</h3>
+                    <p>Everyday words like tomato, chile, avocado, and chocolate traveled into English from Nahuatl, the language of the Aztecs.</p>
+                </article>
             </div>
         </section>
 
-        <section class="section">
-            <h2>Gallery</h2>
+        <section class="section" id="gallery">
+            <div class="section-head">
+                <p class="eyebrow">Click a photo for the full taco experience</p>
+                <h2>Gallery</h2>
+            </div>
             <div class="gallery">
                 <figure>
-                    <img src="Taco man.jpg" alt="A vibrant Mexican meal featuring tacos">
+                    <button class="gallery-open" type="button" data-full="Taco man.jpg" data-alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" data-caption="Delicious tacos are enjoyed during a quick Tuesday night border run.">
+                        <img src="Taco man.jpg" alt="A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border" width="1086" height="1448">
+                    </button>
                     <figcaption>Delicious tacos are enjoyed during a quick Tuesday night border run.</figcaption>
                 </figure>
                 <figure>
-                    <img src="Taco to the Face.PNG" alt="A smiling person enjoying a community event">
+                    <button class="gallery-open" type="button" data-full="Taco to the Face.PNG" data-alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" data-caption="Tacos can strike when you are least expecting it.">
+                        <img src="Taco to the Face.PNG" alt="A taco flying into a man's face on a decorated Mexican street with a Viva México mural" width="1086" height="1448">
+                    </button>
                     <figcaption>Tacos can strike when you are least expecting it.</figcaption>
+                </figure>
+                <figure>
+                    <button class="gallery-open" type="button" data-full="Softball to Face.jpg" data-alt="A man with a bruised, swollen eye after taking a hit to the face" data-caption="When a taco hits the side of your face.">
+                        <img src="Softball to Face.jpg" alt="A man with a bruised, swollen eye after taking a hit to the face" width="587" height="642">
+                    </button>
+                    <figcaption>When a taco hits the side of your face.</figcaption>
                 </figure>
             </div>
         </section>
     </main>
 
     <footer>
+        <div class="papel papel-footer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <p>Built with The Mexican.</p>
     </footer>
+
+    <div class="lightbox" id="lightbox" hidden>
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+            <button class="lightbox-close" type="button" data-close-lightbox aria-label="Close photo">×</button>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+            <img id="lightbox-image" alt="">
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">›</button>
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

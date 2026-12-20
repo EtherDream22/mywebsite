@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Taco">
+  <rect width="64" height="64" rx="14" fill="#0f7a4a"/>
+  <path d="M10 40c0-14 10-24 22-24s22 10 22 24" fill="#f4c14a"/>
+  <path d="M12 40c2 10 10 16 20 16s18-6 20-16" fill="#e8a317"/>
+  <path d="M16 38c2-8 8-14 16-14s14 6 16 14" fill="#fff4e4"/>
+  <circle cx="24" cy="36" r="3.2" fill="#d7263d"/>
+  <circle cx="32" cy="34" r="3.2" fill="#0f7a4a"/>
+  <circle cx="40" cy="36" r="3.2" fill="#d7263d"/>
+  <path d="M22 42c4 3 16 3 20 0" fill="none" stroke="#7a3b12" stroke-width="2" stroke-linecap="round"/>
+</svg>
