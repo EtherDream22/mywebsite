@@ -51,7 +51,8 @@
                 <li><a href="#facts" data-i18n="navFacts">Datos curiosos</a></li>
                 <li><a href="#gallery" data-i18n="navGallery">Galería</a></li>
                 <li><a href="#shop" data-i18n="navShop">Tienda</a></li>
-                <li><a href="#game" data-i18n="navGame">Juego</a></li>
+                <li><a href="#trivia" data-game-tab="trivia" data-i18n="navTrivia">Taco Trivia</a></li>
+                <li><a href="#flappy" data-game-tab="flappy" data-i18n="navGame">Flappy Taco</a></li>
             </ul>
             <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="langLabel">
                 <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -203,11 +204,16 @@
             </div>
         </section>
 
-        <section class="section" id="game">
+        <section class="section" id="games">
             <div class="section-head">
-                <p class="eyebrow" data-i18n="gameEyebrow">Un taco con prisa</p>
-                <h2 data-i18n="gameTitle">Flappy Taco</h2>
+                <p class="eyebrow" data-i18n="gamesEyebrow">Dos maneras de jugar con tacos</p>
+                <h2 data-i18n="gamesTitle">Juegos</h2>
             </div>
+            <div class="game-tabs" role="tablist" aria-label="Juegos" data-i18n-aria="gamesTabs">
+                <button class="game-tab" type="button" role="tab" id="tab-flappy" aria-controls="flappy" aria-selected="true" data-game-tab="flappy">Flappy Taco</button>
+                <button class="game-tab" type="button" role="tab" id="tab-trivia" aria-controls="trivia" aria-selected="false" data-game-tab="trivia" data-i18n="navTrivia">Taco Trivia</button>
+            </div>
+            <div class="game-panel" id="flappy" role="tabpanel" aria-labelledby="tab-flappy">
             <p class="game-hint" data-i18n="gameHint">Toca, haz clic o pulsa Espacio para que el taco vuele entre los postes.</p>
             <div class="taco-game" id="taco-game">
                 <canvas id="taco-canvas" tabindex="0" role="img" aria-label="Juego Flappy Taco" data-i18n-aria="gameCanvas"></canvas>
@@ -224,6 +230,32 @@
                     <p><span data-i18n="gameBest">Mejor</span> <strong id="taco-best-final">0</strong></p>
                     <button class="btn btn-primary" id="taco-again" type="button" data-i18n="gameAgain">Jugar otra vez</button>
                 </div>
+            </div>
+            </div>
+            <div class="game-panel" id="trivia" role="tabpanel" aria-labelledby="tab-trivia" hidden>
+            <p class="game-hint" data-i18n="triviaEyebrow">Diez preguntas, cero cubiertos</p>
+            <div class="trivia" id="trivia-root">
+                <div id="trivia-start">
+                    <p data-i18n="triviaIntro">Pon a prueba lo que sabes de tacos, comida y cultura mexicana.</p>
+                    <p class="trivia-best"><span data-i18n="triviaBest">Mejor puntaje</span>: <strong id="trivia-best">0</strong>/10</p>
+                    <button class="btn btn-primary" id="trivia-play" type="button" data-i18n="triviaPlay">Empezar</button>
+                </div>
+                <div id="trivia-quiz" hidden>
+                    <p class="trivia-progress" id="trivia-progress">1/10</p>
+                    <h3 id="trivia-question"></h3>
+                    <div class="trivia-answers" id="trivia-answers"></div>
+                    <p class="trivia-feedback" id="trivia-feedback" hidden></p>
+                    <button class="btn btn-primary" id="trivia-next" type="button" hidden data-i18n="triviaNext">Siguiente</button>
+                </div>
+                <div id="trivia-result" hidden>
+                    <p class="trivia-score-label" data-i18n="triviaScore">Puntaje taquero</p>
+                    <div class="trivia-tacos" id="trivia-tacos" aria-hidden="true"></div>
+                    <p class="trivia-rank" id="trivia-rank"></p>
+                    <p id="trivia-final"></p>
+                    <p class="trivia-best"><span data-i18n="triviaBest">Mejor puntaje</span>: <strong id="trivia-best-final">0</strong>/10</p>
+                    <button class="btn btn-primary" id="trivia-again" type="button" data-i18n="triviaAgain">Jugar otra vez</button>
+                </div>
+            </div>
             </div>
         </section>
     </main>
@@ -252,5 +284,6 @@
 
     <script src="script.js"></script>
     <script src="game.js"></script>
+    <script src="trivia.js"></script>
 </body>
 </html>

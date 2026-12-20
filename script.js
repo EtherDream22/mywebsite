@@ -26,6 +26,24 @@
         link.addEventListener("click", closeMenu);
     });
 
+    const showGame = (name) => {
+        const selected = name === "trivia" ? "trivia" : "flappy";
+        document.querySelectorAll(".game-tab").forEach((tab) => {
+            tab.setAttribute("aria-selected", String(tab.dataset.gameTab === selected));
+        });
+        document.querySelector("#flappy")?.toggleAttribute("hidden", selected !== "flappy");
+        document.querySelector("#trivia")?.toggleAttribute("hidden", selected !== "trivia");
+        if (selected === "flappy") window.dispatchEvent(new Event("resize"));
+    };
+
+    document.querySelectorAll("[data-game-tab]").forEach((control) => {
+        control.addEventListener("click", () => showGame(control.dataset.gameTab));
+    });
+
+    if (location.hash === "#trivia" || location.hash === "#flappy") {
+        showGame(location.hash.slice(1));
+    }
+
     const showPhoto = (index) => {
         currentIndex = (index + galleryButtons.length) % galleryButtons.length;
         const button = galleryButtons[currentIndex];
@@ -99,7 +117,11 @@
             navFacts: "Fun Facts",
             navGallery: "Gallery",
             navShop: "Shop",
-            navGame: "Game",
+            navGame: "Flappy Taco",
+            navTrivia: "Taco Trivia",
+            gamesEyebrow: "Two ways to play with tacos",
+            gamesTitle: "Games",
+            gamesTabs: "Games",
             langLabel: "Language",
             darkMode: "Switch to dark mode",
             lightMode: "Switch to light mode",
@@ -163,6 +185,16 @@
             gamePlay: "Play",
             gameOver: "Game over",
             gameAgain: "Play again",
+            triviaEyebrow: "Ten questions, no silverware",
+            triviaTitle: "Taco trivia",
+            triviaIntro: "See what you know about tacos, food, and Mexican culture.",
+            triviaBest: "Best score",
+            triviaPlay: "Start",
+            triviaNext: "Next",
+            triviaScore: "Taco Score",
+            triviaAgain: "Play again",
+            triviaRight: "Correct!",
+            triviaWrong: "Not quite.",
             altTacoMan: "A man in a sombrero holding a taco and a plate of tacos beside a taco cart at the U.S.–Mexico border",
             altTacoFace: "A taco flying into a man's face on a decorated Mexican street with a Viva México mural",
             altOcean: "A blindfolded man smoking a cigarette in a purple life vest, waist-deep in the ocean, with wrapped white bricks on his shoulders, surrounded by masked armed men with Mexican flag patches.",
@@ -182,7 +214,11 @@
             navFacts: "Datos curiosos",
             navGallery: "Galería",
             navShop: "Tienda",
-            navGame: "Juego",
+            navGame: "Flappy Taco",
+            navTrivia: "Taco Trivia",
+            gamesEyebrow: "Dos maneras de jugar con tacos",
+            gamesTitle: "Juegos",
+            gamesTabs: "Juegos",
             langLabel: "Idioma",
             darkMode: "Activar modo oscuro",
             lightMode: "Activar modo claro",
@@ -246,6 +282,16 @@
             gamePlay: "Jugar",
             gameOver: "Se acabó",
             gameAgain: "Jugar otra vez",
+            triviaEyebrow: "Diez preguntas, cero cubiertos",
+            triviaTitle: "Trivia taquera",
+            triviaIntro: "Pon a prueba lo que sabes de tacos, comida y cultura mexicana.",
+            triviaBest: "Mejor puntaje",
+            triviaPlay: "Empezar",
+            triviaNext: "Siguiente",
+            triviaScore: "Puntaje taquero",
+            triviaAgain: "Jugar otra vez",
+            triviaRight: "¡Correcto!",
+            triviaWrong: "Casi.",
             altTacoMan: "Un hombre con sombrero sostiene un taco y un plato de tacos junto a un puesto de tacos en la frontera entre Estados Unidos y México",
             altTacoFace: "Un taco vuela hacia la cara de un hombre en una calle mexicana decorada con un mural de Viva México",
             altOcean: "Un hombre vendado fuma un cigarro con un chaleco salvavidas morado, metido hasta la cintura en el mar, con paquetes blancos en los hombros, rodeado de hombres armados y enmascarados con parches de la bandera mexicana.",
